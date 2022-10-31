@@ -1,0 +1,7 @@
+
+
+| API |/image   |
+|----|----|
+|Method  | POST  |
+
+
