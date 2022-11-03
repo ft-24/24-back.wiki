@@ -3,6 +3,7 @@
 | API | /image   |
 |----|----|
 |Method  | POST  |
+| Desc | image upload|
 
 
 | API | /login |
