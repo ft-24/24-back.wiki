@@ -3,7 +3,9 @@
 | API | /image   |
 |----|----|
 |Method  | POST  |
-| Desc | image upload|
+| Desc | image upload |
+|-----|------|
+
 
 
 | API | /login |
@@ -19,11 +21,22 @@
 |----|-----|
 | Method | GET |
 | Desc | 유저 정보 조회(intraID, 사진) |
+| Header | Authorization: token |
 
 | API | /user/friends |
 |-----|-----|
 | Method | GET |
 | Desc | 친구 목록 조회 |
+| Header | Authorization: token |
+| Request | ```{}``` |
+| Response | ``{ friends: [{ nickname: 'user1', isOnline: true, // 게임접속 여부 }]}`` |
+
+| API | /user/friends/profile/{fnickname} |
+|-----|-----|
+| Method | GET |
+| Desc | 친구 프로필 조회 |
+| Header | Authorization: token |
+| Response | ``{ images: 'url', nickname: 'nickname', intraID: 'intra', stats: [''], matching-history: [''] }`` |
 
 | API | /user/profile |
 |----|-----|
