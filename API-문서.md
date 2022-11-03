@@ -48,3 +48,10 @@
 |----|-----|
 | Method | GET |
 | Desc | 선택한 채팅방의 채팅 |
+
+| API | /channels/:id/users |
+|----|-----|
+| Method | GET |
+| Desc | 선택한 채팅방의 참여자 정보 목록 |
+
+소켓 사용한 채팅 기능 추가
