@@ -1,7 +1,50 @@
 
 
-| API |/image   |
+| API | /image   |
 |----|----|
 |Method  | POST  |
 
 
+| API | /login |
+|---|----|
+| Method | GET |
+| DESC | 로그인 |
+
+| API | /logout |
+|----|----|
+| Method | GET |
+
+| API | /user |
+|----|-----|
+| Method | GET |
+| Desc | 유저 정보 조회(intraID, 사진) |
+
+| API | /user/friends |
+|-----|-----|
+| Method | GET |
+| Desc | 친구 목록 조회 |
+
+| API | /user/profile |
+|----|-----|
+| Method | GET |
+| Desc | 유저 프로필 조회(이미지 링크, nickname, intraID, 이중 보안 체크 여부, stats, 매칭 히스토리) |
+
+| API | /user/profile |
+|----|-----|
+| Method | PUT |
+| Desc | 유저 프로필 수정 (이미지 파일, nickname, 이중 보안 체크 여부) |
+
+| API | /channels |
+|----|-----|
+| Method | GET |
+| Desc | 전체 채팅방 목록 조회 |
+
+| API | /channels/joined |
+|----|-----|
+| Method | GET |
+| Desc | 참여중인 채팅방 목록 조회 |
+
+| API | /channels/:id |
+|----|-----|
+| Method | GET |
+| Desc | 선택한 채팅방의 채팅 |
