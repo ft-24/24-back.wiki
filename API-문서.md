@@ -19,7 +19,7 @@ https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
 
 ```json
 {
-	status: 201,
+	'status': 201,
 	message: '이미지 추가 성공'
 }
 ```
