@@ -1,71 +1,279 @@
 https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
 
-| API | /image   |
-|----|----|
-|Method  | POST  |
-| Desc | image upload |
-|-----|------|
+# API 문서
 
+| URL | /image |
+| --- | --- |
+| Method | POST |
+| DESC | image upload |
+| Header | Authorization: token |
+- Request
 
+```json
+{
+	image: ?
+}
+```
 
-| API | /login |
-|---|----|
+- Response
+
+```json
+{
+	status: 201,
+	message: '이미지 추가 성공'
+}
+```
+
+| URL | /login |
+| --- | --- |
 | Method | GET |
-| DESC | 로그인 |
+| DESC | login |
+| Header |  |
+- Response
 
-| API | /logout |
-|----|----|
-| Method | GET |
+```json
+{
+	status: 200,
+	message: '로그인 성공',
+	data:
+		{
+			intra_id: '인트라 아이디',
+			nickname: '닉네임',
+			profile_url: 'profile_url',
+			token: '토큰'
+		}
+}
+```
 
-| API | /user |
-|----|-----|
+| URL | /logout |
+| --- | --- |
 | Method | GET |
-| Desc | 유저 정보 조회(intraID, 사진) |
+| DESC | logout |
+| Header | Authorization: token |
+- response
+
+```json
+{
+	status: 200,
+	message: '로그아웃 성공'
+}
+```
+
+| URL | /user/me |
+| --- | --- |
+| Method | GET |
+| DESC | 나의 정보 조회(intra ID, 사진) |
+| Header | Authorization: token |
+- response
+
+```json
+{
+	status: 200,
+	message: '유저 정보 조회 성공',
+	data:
+		{
+			intra_id: '인트라 아이디',
+			nickname: '닉네임',
+			profile_url: 'profile_url',
+			stats: [],
+			matching-history: []
+		}
+}
+```
+
+| URL | /user/friends |
+| --- | --- |
+| Method | GET |
+| DESC | 친구 목록 조회 |
 | Header | Authorization: token |
 
-| API | /user/friends |
-|-----|-----|
+🎯 성공
+
+```json
+{
+	status: 200,
+	message: '친구 목록 조회 성공',
+	data:
+		{
+			friends: 
+				[
+					{
+						nickname: 'user1',
+						online: true,
+					},
+					{
+						...
+					},
+					...
+				]
+		}
+}
+```
+
+| URL | /user/friends/profile/{friend_intraID} |
+| --- | --- |
 | Method | GET |
-| Desc | 친구 목록 조회 |
+| DESC | 친구 프로필 조회 |
 | Header | Authorization: token |
-| Request | ```{}``` |
-| Response | ``{ friends: [{ nickname: 'user1', isOnline: true, // 게임접속 여부 }]}`` |
 
-| API | /user/friends/profile/{fnickname} |
-|-----|-----|
-| Method | GET |
-| Desc | 친구 프로필 조회 |
-| Header | Authorization: token |
-| Response | ``{ images: 'url', nickname: 'nickname', intraID: 'intra', stats: [''], matching-history: [''] }`` |
+🎯 성공
 
-| API | /user/profile |
-|----|-----|
-| Method | GET |
-| Desc | 유저 프로필 조회(이미지 링크, nickname, intraID, 이중 보안 체크 여부, stats, 매칭 히스토리) |
+```json
+{
+	status: 200,
+	message: '친구 프로필 조회 성공',
+	data:
+		{
+			image: 'url',
+			nickname: 'nickname',
+			intraID: 'intra',
+			stats: [],
+			matching_history: []
+		}
+}
+```
 
-| API | /user/profile |
-|----|-----|
+| URL | /user/me |
+| --- | --- |
 | Method | PUT |
-| Desc | 유저 프로필 수정 (이미지 파일, nickname, 이중 보안 체크 여부) |
+| DESC | 유저 프로필 수정 (이미지 파일, nickname, 이중 보안 체크 여부) |
+| Header | Authorization: token |
+- Request
 
-| API | /channels |
-|----|-----|
+```json
+{
+	image: 'file',
+	nickname: 'nickname',
+	two-auth: true / false
+}			
+```
+
+- Response
+
+```json
+{
+	status: 200,
+	message: '사용자 프로필 정보 수정 성공',
+	data: 
+		{
+			intra_id: '인트라 아이디',
+			nickname: '닉네임',
+			profile_url: 'profile_url'
+		}
+}			
+```
+
+| URL | /channels |
+| --- | --- |
 | Method | GET |
-| Desc | 전체 채팅방 목록 조회 |
+| DESC | 전체 채팅방 목록 조회
+(ban 당한 채팅방은 보이지 않음) |
+| Header | Authorization: token |
+- Response
 
-| API | /channels/joined |
-|----|-----|
+```json
+{
+	status: 200,
+	message: '전체 채팅방 목록 조회 성공',
+	data: 
+		{
+			rooms: [
+				{
+					name: '채팅방 이름',
+					access_modifier: 'private/public/protected'
+				},,
+			]
+		}
+}
+```
+
+| URL | /channels/:intraID |
+| --- | --- |
 | Method | GET |
-| Desc | 참여중인 채팅방 목록 조회 |
+| DESC | 참여중인 채팅방 목록 조회 |
+| Header | Authorization: token |
+- response
 
-| API | /channels/:id |
-|----|-----|
+```json
+{
+	status: 200,
+	message: '참여중인 채팅방 목록 조회 성공',
+	data: 
+		{
+			rooms: [
+				{
+					room-id: 1,
+					name: '채팅방 이름',
+					access_modifier: 'private/public/protected'
+				},,
+			]
+		}
+}
+```
+
+---
+
+# 미정
+
+| URL | /channels/:room-id |
+| --- | --- |
 | Method | GET |
-| Desc | 선택한 채팅방의 채팅 |
+| DESC | 선택한 채팅방의 채팅 |
+| Header | Authorization: token |
+- response
 
-| API | /channels/:id/users |
-|----|-----|
+```json
+{
+	status: 200,
+	message: '채팅 목록 조회 성공',
+	data: {
+		messages: [
+			{
+				sender: 'intraID',
+				time: 'yyyy-mm-dd 24:00'
+				chat: 'message'
+			},,,,
+		]
+	}
+}
+```
+
+| URL | /channels/:room-id |
+| --- | --- |
+| Method | POST |
+| DESC | 선택한 채팅방의 채팅 보내기 |
+| Header | Authorization: token |
+- response
+
+```json
+{
+	sender: intraID,
+	chat: '메시지',
+	room-id: {id}
+}
+```
+
+| URL | /channels/:id/users |
+| --- | --- |
 | Method | GET |
-| Desc | 선택한 채팅방의 참여자 정보 목록 |
+| DESC | 선택한 채팅방의 참여자 정보 목록 |
+| Header | Authorization: token |
+- Response
 
-소켓 사용한 채팅 기능 추가
+```json
+{
+	status: 200,
+	message: '참여중인 채팅방 목록 조회 성공',
+	data: 
+		{
+			participant:
+				[
+					{
+						nickname: 'nickname',
+						intraID: 'intraID',
+						profile: 'profile_url'
+					},,,
+				]
+		}
+}
+```
