@@ -1,29 +1,13 @@
-https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
-https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB%8D%98%EC%8A%A4_%ED%8A%B8%EC%84%BC%EB%BD%80%EA%B0%9C%EA%B8%B0?node-id=0%3A1&t=u55oGfLMSfHq4QHc-0
+***
+
+🔗[API Docs Notion](https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078)
+🔗[Database Entitiy Figma](https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB%8D%98%EC%8A%A4_%ED%8A%B8%EC%84%BC%EB%BD%80%EA%B0%9C%EA%B8%B0?node-id=0%3A1&t=u55oGfLMSfHq4QHc-0)
+
+***
 
 # API 문서
 
-| URL | /image |
-| --- | --- |
-| Method | POST |
-| DESC | image upload |
-| Header | Authorization: token |
-- Request
-
-```json
-{
-	image: ?
-}
-```
-
-- Response
-
-```json
-{
-	'status': 201,
-	message: '이미지 추가 성공'
-}
-```
+## login
 
 | URL | /login |
 | --- | --- |
@@ -59,6 +43,31 @@ https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB
 	message: '로그아웃 성공'
 }
 ```
+
+## User
+
+| URL | /image |
+| --- | --- |
+| Method | POST |
+| DESC | image upload |
+| Header | Authorization: token |
+- Request
+
+```json
+{
+	image: ?
+}
+```
+
+- Response
+
+```json
+{
+	'status': 201,
+	message: '이미지 추가 성공'
+}
+```
+
 
 | URL | /user/profile |
 | --- | --- |
@@ -164,6 +173,8 @@ https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB
 }			
 ```
 
+## Channels
+
 | URL | /channels |
 | --- | --- |
 | Method | GET |
@@ -265,7 +276,9 @@ https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB
 {
 	status: 200,
 	message: '참여중인 채팅방 목록 조회 성공',
-	data: 
+	data: > 
+***
+
 		{
 			participant:
 				[
@@ -278,3 +291,4 @@ https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB
 		}
 }
 ```
+***
