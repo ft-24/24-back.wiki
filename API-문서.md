@@ -110,7 +110,7 @@ https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
 }
 ```
 
-| URL | /user/friends/profile/{friend_intraID} |
+| URL | /user/friends/profile/:intra_id |
 | --- | --- |
 | Method | GET |
 | DESC | 친구 프로필 조회 |
