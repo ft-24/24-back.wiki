@@ -1,4 +1,5 @@
 https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
+https://www.figma.com/file/3yRJBMdfpeQYVbTkCYRTHV/%ED%8A%B8%EB%A0%8C%EC%84%BC%EB%8D%98%EC%8A%A4_%ED%8A%B8%EC%84%BC%EB%BD%80%EA%B0%9C%EA%B8%B0?node-id=0%3A1&t=u55oGfLMSfHq4QHc-0
 
 # API 문서
 
@@ -59,7 +60,7 @@ https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
 }
 ```
 
-| URL | /user/me |
+| URL | /user/profile |
 | --- | --- |
 | Method | GET |
 | DESC | 나의 정보 조회(intra ID, 사진) |
@@ -77,6 +78,29 @@ https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
 			profile_url: 'profile_url',
 			stats: [],
 			matching-history: []
+		}
+}
+```
+
+| URL | /user/profile/:intra_id |
+| --- | --- |
+| Method | GET |
+| DESC | 친구 프로필 조회 |
+| Header | Authorization: token |
+
+🎯 성공
+
+```json
+{
+	status: 200,
+	message: '친구 프로필 조회 성공',
+	data:
+		{
+			image: 'url',
+			nickname: 'nickname',
+			intraID: 'intra',
+			stats: [],
+			matching_history: []
 		}
 }
 ```
@@ -110,30 +134,7 @@ https://aback-cricket-c9f.notion.site/API-021b3043bb9f46d8a20355c1ebd24078
 }
 ```
 
-| URL | /user/friends/profile/:intra_id |
-| --- | --- |
-| Method | GET |
-| DESC | 친구 프로필 조회 |
-| Header | Authorization: token |
-
-🎯 성공
-
-```json
-{
-	status: 200,
-	message: '친구 프로필 조회 성공',
-	data:
-		{
-			image: 'url',
-			nickname: 'nickname',
-			intraID: 'intra',
-			stats: [],
-			matching_history: []
-		}
-}
-```
-
-| URL | /user/me |
+| URL | /user/profile |
 | --- | --- |
 | Method | PUT |
 | DESC | 유저 프로필 수정 (이미지 파일, nickname, 이중 보안 체크 여부) |
