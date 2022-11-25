@@ -16,17 +16,17 @@
 | Header |  |
 - Response
 
-```json
+```c#
 {
 	status: 200,
 	message: '로그인 성공',
 	data:
-		{
-			intra_id: '인트라 아이디',
-			nickname: '닉네임',
-			profile_url: 'profile_url',
-			token: '토큰'
-		}
+	{
+		intra_id: '인트라 아이디',
+		nickname: '닉네임',
+		profile_url: 'profile_url',
+		token: '토큰'
+	}
 }
 ```
 
@@ -37,7 +37,7 @@
 | Header | Authorization: token |
 - response
 
-```json
+```c#
 {
 	status: 200,
 	message: '로그아웃 성공'
@@ -53,7 +53,7 @@
 | Header | Authorization: token |
 - Request
 
-```json
+```c#
 {
 	image: ?
 }
@@ -61,9 +61,9 @@
 
 - Response
 
-```json
+```c#
 {
-	'status': 201,
+	status: 201,
 	message: '이미지 추가 성공'
 }
 ```
@@ -76,18 +76,18 @@
 | Header | Authorization: token |
 - response
 
-```json
+```c#
 {
 	status: 200,
 	message: '유저 정보 조회 성공',
 	data:
-		{
-			intra_id: '인트라 아이디',
-			nickname: '닉네임',
-			profile_url: 'profile_url',
-			stats: [],
-			matching-history: []
-		}
+	{
+		intra_id: '인트라 아이디',
+		nickname: '닉네임',
+		profile_url: 'profile_url',
+		stats: [],
+		matching_history: []
+	}
 }
 ```
 
@@ -99,18 +99,18 @@
 
 🎯 성공
 
-```json
+```c#
 {
 	status: 200,
 	message: '친구 프로필 조회 성공',
 	data:
-		{
-			image: 'url',
-			nickname: 'nickname',
-			intraID: 'intra',
-			stats: [],
-			matching_history: []
-		}
+	{
+		image: 'url',
+		nickname: 'nickname',
+		intraID: 'intra',
+		stats: [],
+		matching_history: []
+	}
 }
 ```
 
@@ -122,24 +122,24 @@
 
 🎯 성공
 
-```json
+```c#
 {
 	status: 200,
 	message: '친구 목록 조회 성공',
 	data:
-		{
-			friends: 
-				[
-					{
-						nickname: 'user1',
-						online: true,
-					},
-					{
-						...
-					},
-					...
-				]
-		}
+	{
+		friends: 
+		[
+			{
+				nickname: 'user1',
+				online: true,
+			},
+			{
+				...
+			},
+			...
+		]
+	}
 }
 ```
 
@@ -150,26 +150,26 @@
 | Header | Authorization: token |
 - Request
 
-```json
+```c#
 {
 	image: 'file',
 	nickname: 'nickname',
-	two-auth: true / false
+	two_auth: boolean
 }			
 ```
 
 - Response
 
-```json
+```c#
 {
 	status: 200,
 	message: '사용자 프로필 정보 수정 성공',
 	data: 
-		{
-			intra_id: '인트라 아이디',
-			nickname: '닉네임',
-			profile_url: 'profile_url'
-		}
+	{
+		intra_id: '인트라 아이디',
+		nickname: '닉네임',
+		profile_url: 'profile_url'
+	}
 }			
 ```
 
@@ -183,19 +183,20 @@
 | Header | Authorization: token |
 - Response
 
-```json
+```c#
 {
 	status: 200,
 	message: '전체 채팅방 목록 조회 성공',
 	data: 
-		{
-			rooms: [
-				{
-					name: '채팅방 이름',
-					access_modifier: 'private/public/protected'
-				},,
-			]
-		}
+	{
+		rooms:
+		[
+			{
+				name: '채팅방 이름',
+				access_modifier: 'private/public/protected'
+			},,
+		]
+	}
 }
 ```
 
@@ -206,20 +207,21 @@
 | Header | Authorization: token |
 - response
 
-```json
+```c#
 {
 	status: 200,
 	message: '참여중인 채팅방 목록 조회 성공',
 	data: 
-		{
-			rooms: [
-				{
-					room-id: 1,
-					name: '채팅방 이름',
-					access_modifier: 'private/public/protected'
-				},,
-			]
-		}
+	{
+		rooms:
+		[
+			{
+				room_id: 1,
+				name: '채팅방 이름',
+				access_modifier: 'private/public/protected'
+			},,
+		]
+	}
 }
 ```
 
@@ -234,12 +236,14 @@
 | Header | Authorization: token |
 - response
 
-```json
+```c#
 {
 	status: 200,
 	message: '채팅 목록 조회 성공',
-	data: {
-		messages: [
+	data:
+{
+		messages:
+		[
 			{
 				sender: 'intraID',
 				time: 'yyyy-mm-dd 24:00'
@@ -257,11 +261,11 @@
 | Header | Authorization: token |
 - response
 
-```json
+```c#
 {
 	sender: intraID,
 	chat: '메시지',
-	room-id: {id}
+	room_id: {id}
 }
 ```
 
@@ -272,23 +276,20 @@
 | Header | Authorization: token |
 - Response
 
-```json
+```c#
 {
 	status: 200,
 	message: '참여중인 채팅방 목록 조회 성공',
-	data: > 
-***
-
-		{
-			participant:
-				[
-					{
-						nickname: 'nickname',
-						intraID: 'intraID',
-						profile: 'profile_url'
-					},,,
-				]
-		}
+	data: 
+	{
+		participant:
+		[
+			{
+				nickname: 'nickname',
+				intraID: 'intraID',
+				profile: 'profile_url'
+			},,,
+		]
+	}
 }
 ```
-***
